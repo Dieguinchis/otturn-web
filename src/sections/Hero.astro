@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import agendaPc from '@images/mockups/agenda_pc.png';
+import dashboardMobile from '@images/mockups/dashboard_mobile.png';
+import Button from '@components/Button.astro';
+import '@styles/sections/hero.css';
+---
+
+<section id="inicio" class="hero">
+  <div class="container hero__container">
+    <div class="hero__grid">
+      <div class="hero__content">
+        <h1 class="hero__title">
+          <strong>Lleva tus turnos</strong>
+          <span>al siguiente nivel</span>
+        </h1>
+
+        <p class="hero__desc">
+          Con OtterTurn organizás tu agenda, tu equipo y tus reservas 24/7 desde un solo lugar, con
+          sitio web propio, código QR y recordatorios automáticos.
+        </p>
+
+        <div class="hero__actions">
+          <Button href="/#precios" size="md" smooth class="hero__btn-light">
+            Ver precios
+          </Button>
+          <Button href="/contacto" size="md" class="hero__btn-violet">
+            Contacto
+          </Button>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-label="Vista previa 3D en tablet y celular de OtterTurn">
+        <!-- Círculo blanco detrás de los dispositivos para hacerlos destacar -->
+        <div class="hero__circle-bg" aria-hidden="true"></div>
+
+        <!-- Destellos sutiles decorativos estilo referencia -->
+        <span class="hero__spark hero__spark--1" aria-hidden="true">✦</span>
+        <span class="hero__spark hero__spark--2" aria-hidden="true">✦</span>
+        <span class="hero__spark hero__spark--3" aria-hidden="true">✦</span>
+
+        <!-- Tablet negra inclinada atrás -->
+        <div class="hero__tablet">
+          <div class="hero__tablet-screen">
+            <Image
+              src={agendaPc}
+              alt="Agenda online de OtterTurn en tablet"
+              width={980}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <!-- Celular blanco flotante inclinado adelante -->
+        <div class="hero__phone">
+          <div class="hero__phone-screen">
+            <Image
+              src={dashboardMobile}
+              alt="Dashboard móvil de OtterTurn en celular"
+              width={380}
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="hero__scroll-circle">↓</span>
+    <span>Deslizá para ver más</span>
+  </div>
+
+  <!-- Olas translúcidas inferiores animadas con relieve amplio -->
+  <div class="hero__wave" aria-hidden="true">
+    <svg
+      class="hero__wave-svg"
+      viewBox="0 0 1440 220"
+      preserveAspectRatio="none"
+      fill="none"
+    >
+      <path
+        class="hero__wave-layer hero__wave-layer--1"
+        d="M-120 95 C 120 18, 320 155, 510 86 C 700 18, 890 162, 1110 78 C 1285 18, 1410 56, 1560 94 L1560 220 L-120 220 Z"
+        fill="#f8f7fc"
+        fill-opacity="0.26"
+      />
+      <path
+        class="hero__wave-layer hero__wave-layer--2"
+        d="M-120 120 C 145 186, 375 32, 600 104 C 825 176, 1015 36, 1235 112 C 1365 152, 1465 126, 1560 110 L1560 220 L-120 220 Z"
+        fill="#f8f7fc"
+        fill-opacity="0.48"
+      />
+      <path
+        class="hero__wave-layer hero__wave-layer--3"
+        d="M-120 142 C 145 68, 370 198, 605 128 C 825 64, 1020 196, 1235 126 C 1365 86, 1465 112, 1560 134 L1560 220 L-120 220 Z"
+        fill="#f8f7fc"
+      />
+    </svg>
+  </div>
+</section>

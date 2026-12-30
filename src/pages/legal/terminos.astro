@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@constants/site';
+---
+
+<BaseLayout
+  title="Términos y Condiciones — OtterTurn"
+  description="Términos y condiciones de uso de la plataforma SaaS de turnos online OtterTurn desarrollada por Otterly."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__content">
+        <h1 class="page-hero__title">Términos y Condiciones</h1>
+        <p class="page-hero__desc">
+          Condiciones generales aplicables al uso del sitio publicitario y de la plataforma{' '}
+          {SITE.name}, desarrollada por {SITE.creator.name}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-prose">
+      <h2>1. Objeto del servicio</h2>
+      <p>
+        {SITE.name} es una plataforma SaaS de gestión y reserva online de turnos diseñada para
+        negocios que trabajan con citas programadas. El servicio incluye panel de administración,
+        sitio web de reservas con código QR y módulos de mensajería automática según el plan
+        contratado.
+      </p>
+
+      <h2>2. Alta de cuenta y seguridad</h2>
+      <p>
+        Al ingresar por primera vez al panel de {SITE.name}, el titular del negocio debe reemplazar
+        su contraseña provisoria y aceptar estos Términos y Condiciones junto con la Política de
+        Privacidad. Cada negocio es responsable de resguardar sus credenciales de acceso.
+      </p>
+
+      <h2>3. Uso adecuado y comunicaciones</h2>
+      <ul>
+        <li>
+          El negocio garantiza contar con la autorización correspondiente para enviar recordatorios,
+          seguimientos o mensajes promocionales a sus clientes desde la plataforma.
+        </li>
+        <li>
+          {SITE.creator.name} provee la infraestructura tecnológica y no interviene en la prestación
+          de los servicios ofrecidos por cada comercio a sus clientes finales.
+        </li>
+      </ul>
+
+      <h2>4. Contacto</h2>
+      <p>
+        Ante cualquier duda sobre estos términos, podés escribirnos a{' '}
+        <a href={`mailto:${SITE.email}`} class="text-link">
+          {SITE.email}
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+</BaseLayout>

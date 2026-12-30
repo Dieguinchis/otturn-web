@@ -1,0 +1,350 @@
+/* ==========================================================================
+   Navbar — Clásico limpio arriba · 3 píldoras blancas flotantes al escrollear
+   con ítem activo y CTA en morado OtterTurn
+   ========================================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-navbar);
+  padding: 10px clamp(16px, 2.4vw, 36px) 0;
+  pointer-events: none;
+  transition: padding 320ms var(--ease-smooth);
+}
+
+.navbar.is-scrolled {
+  padding-top: 14px;
+}
+
+.navbar__shell {
+  width: 100%;
+  max-width: 100%;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* 1. Píldora Izquierda: Marca (al escrollear, píldora morada con marco blanco igual que Contacto) */
+.navbar__brand {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+  padding: 5px 18px 5px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary-500);
+  border: 1px solid transparent;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.96), 0 10px 28px -6px rgba(73, 33, 170, 0.14);
+  transition: background-color 300ms var(--ease-smooth),
+    border-color 300ms var(--ease-smooth),
+    box-shadow 320ms var(--ease-smooth);
+}
+
+.navbar--over-purple:not(.is-scrolled) .navbar__brand {
+  background-color: transparent;
+  box-shadow: 0 0 0 rgba(73, 33, 170, 0);
+}
+
+.navbar.is-scrolled .navbar__brand {
+  background-color: var(--primary-500);
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.96), 0 10px 28px -6px rgba(73, 33, 170, 0.16);
+}
+
+.navbar__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: contain;
+  transition: transform 280ms var(--ease-spring);
+}
+
+.navbar__brand:hover .navbar__logo {
+  transform: scale(1.08);
+}
+
+.navbar__name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+/* 2. Píldora Central: Links de navegación */
+.navbar__pill {
+  pointer-events: auto;
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  border: 1px solid transparent;
+  box-shadow: 0 0 0 rgba(73, 33, 170, 0);
+  transition: background-color 300ms var(--ease-smooth),
+    border-color 300ms var(--ease-smooth),
+    box-shadow 320ms var(--ease-smooth);
+}
+
+.navbar.is-scrolled .navbar__pill {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(124, 78, 243, 0.12);
+  box-shadow: 0 10px 28px -6px rgba(73, 33, 170, 0.12);
+}
+
+.navbar__link {
+  position: relative;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 220ms var(--ease-smooth),
+    background-color 240ms var(--ease-smooth),
+    box-shadow 240ms var(--ease-smooth);
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible {
+  color: var(--primary-700);
+  background-color: rgba(124, 78, 243, 0.08);
+}
+
+/* Arriba (sin scroll): el activo solo se tiñe en morado limpio */
+.navbar__link.is-active {
+  color: var(--primary-600);
+}
+
+/* Al escrollear: el ítem activo se convierte en píldora morada sólida (como el verde de la referencia) */
+.navbar.is-scrolled .navbar__link.is-active {
+  background-color: var(--primary-500);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(124, 78, 243, 0.28);
+}
+
+/* 3. Píldora Derecha: Botón Contacto */
+.navbar__cta-wrap {
+  pointer-events: auto;
+  display: none;
+  flex-shrink: 0;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  border: 1px solid transparent;
+  box-shadow: 0 0 0 rgba(73, 33, 170, 0);
+  transition: background-color 300ms var(--ease-smooth),
+    border-color 300ms var(--ease-smooth),
+    box-shadow 320ms var(--ease-smooth);
+}
+
+.navbar.is-scrolled .navbar__cta-wrap {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(124, 78, 243, 0.12);
+  box-shadow: 0 10px 28px -6px rgba(73, 33, 170, 0.12);
+}
+
+.navbar__cta-btn {
+  border-radius: var(--radius-pill);
+  padding: 0.56em 1.4em;
+  font-size: 13px;
+}
+
+.navbar__cta-btn .c-button__blobs {
+  border-radius: var(--radius-pill);
+}
+
+.navbar.is-scrolled .navbar__cta-btn {
+  background-color: var(--primary-500);
+  color: #ffffff;
+  border-color: var(--primary-500);
+}
+
+.navbar.is-scrolled .navbar__cta-btn .c-button__blobs span {
+  background-color: var(--primary-800);
+}
+
+.navbar.is-scrolled .navbar__cta-btn:hover {
+  border-color: var(--primary-800);
+}
+
+/* Sobre Hero morado (antes de escrollear): texto y botón en blanco limpio */
+.navbar--over-purple:not(.is-scrolled) .navbar__name {
+  color: #ffffff;
+}
+
+.navbar--over-purple:not(.is-scrolled) .navbar__link {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.navbar--over-purple:not(.is-scrolled) .navbar__link:hover,
+.navbar--over-purple:not(.is-scrolled) .navbar__link.is-active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.navbar--over-purple:not(.is-scrolled) .navbar__cta-btn {
+  background-color: #ffffff;
+  color: var(--primary-700);
+  border-color: #ffffff;
+}
+
+.navbar--over-purple:not(.is-scrolled) .navbar__cta-btn .c-button__blobs span {
+  background-color: var(--primary-900);
+}
+
+.navbar--over-purple:not(.is-scrolled) .navbar__cta-btn:hover {
+  color: #ffffff;
+  border-color: var(--primary-900);
+}
+
+/* Botón hamburguesa móvil (320px - 1023px) */
+.navbar__toggle {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(124, 78, 243, 0.14);
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 20px -6px rgba(73, 33, 170, 0.14);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform 260ms var(--ease-spring);
+}
+
+.navbar__toggle:hover {
+  border-color: var(--primary-400);
+  background-color: var(--primary-50);
+  transform: scale(1.05);
+}
+
+.navbar__toggle-line {
+  width: 17px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--text-strong);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.navbar__toggle[aria-expanded='true'] .navbar__toggle-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar__toggle[aria-expanded='true'] .navbar__toggle-line:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__toggle[aria-expanded='true'] .navbar__toggle-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Menú móvil flotante */
+.navbar__mobile {
+  pointer-events: none;
+  position: fixed;
+  top: 80px;
+  left: 14px;
+  right: 14px;
+  z-index: var(--z-drawer);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(124, 78, 243, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 24px 52px -12px rgba(73, 33, 170, 0.2);
+  padding: 0.9rem 0.9rem 1.15rem;
+  transform: translateY(-10px) scale(0.98);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms var(--ease-smooth),
+    transform 300ms var(--ease-spring),
+    visibility 220ms var(--ease-smooth);
+}
+
+.navbar__mobile.is-open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.navbar__mobile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.navbar__mobile-link {
+  display: flex;
+  align-items: center;
+  padding: 0.72rem 1rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.navbar__mobile-link:hover {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+}
+
+.navbar__mobile-actions {
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(124, 78, 243, 0.1);
+}
+
+@media (min-width: 768px) {
+  .navbar__mobile {
+    left: 24px;
+    right: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navbar__logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .navbar__name {
+    font-size: 1.18rem;
+  }
+
+  .navbar__pill {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+
+  .navbar__cta-wrap {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar__toggle,
+  .navbar__mobile {
+    display: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .navbar__pill {
+    gap: 0.55rem;
+  }
+
+  .navbar__link {
+    padding: 0.52rem 1.15rem;
+    font-size: 0.9rem;
+  }
+}

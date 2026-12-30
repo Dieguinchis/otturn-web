@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@constants/site';
+---
+
+<BaseLayout
+  title="Política de Privacidad — OtterTurn"
+  description="Cómo protegemos y tratamos los datos personales en el sitio y la plataforma de turnos OtterTurn (by Otterly)."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__content">
+        <h1 class="page-hero__title">Política de Privacidad</h1>
+        <p class="page-hero__desc">
+          Compromiso de confidencialidad y protección de datos de {SITE.name} ({SITE.creator.name}).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-prose">
+      <h2>1. Datos que recopilamos</h2>
+      <p>
+        En este sitio publicitario únicamente procesamos los datos que decidís enviarnos
+        voluntariamente al solicitar una demostración o contactarnos por WhatsApp o correo
+        electrónico (nombre, nombre del negocio, rubro y consulta).
+      </p>
+
+      <h2>2. Uso de la información</h2>
+      <ul>
+        <li>Responder tus consultas comerciales y coordinar demostraciones de {SITE.name}.</li>
+        <li>Brindar soporte y acompañamiento durante el onboarding de tu negocio.</li>
+        <li>No vendemos ni cedemos tus datos personales a terceros.</li>
+      </ul>
+
+      <h2>3. Derechos de los titulares</h2>
+      <p>
+        Podés solicitar el acceso, actualización o eliminación de tus datos de contacto en cualquier
+        momento escribiendo a{' '}
+        <a href={`mailto:${SITE.email}`} class="text-link">
+          {SITE.email}
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+</BaseLayout>

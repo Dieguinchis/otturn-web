@@ -1,0 +1,284 @@
+/* ==========================================================================
+   OnboardingSteps ("Cómo funciona") — Amplio, bien separado y proporcionado
+   ========================================================================== */
+
+.how {
+  padding-block: clamp(4.5rem, 3.5rem + 4vw, 7rem);
+}
+
+.how > .container {
+  max-width: min(1560px, 92vw);
+}
+
+.how .split-band {
+  gap: clamp(2.5rem, 2rem + 4vw, 6.5rem);
+}
+
+.how .split-band__copy {
+  max-width: 540px;
+  gap: 1.25rem;
+}
+
+.how .split-band__title {
+  font-size: clamp(2.1rem, 1.55rem + 1.85vw, 3.25rem);
+}
+
+.how .split-band__desc {
+  font-size: clamp(1rem, 0.94rem + 0.35vw, 1.16rem);
+  line-height: 1.68;
+}
+
+.how__steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.how__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@keyframes howCircleFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 18px 40px rgba(124, 78, 243, 0.16), 0 0 0 7px rgba(255, 255, 255, 0.68);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.03);
+    box-shadow: 0 24px 48px rgba(124, 78, 243, 0.24), 0 0 0 9px rgba(124, 78, 243, 0.1);
+  }
+}
+
+@keyframes howDotFlow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes howSparkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.how__num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 1.5px solid var(--primary-200);
+  color: var(--primary-600);
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.how__circle-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.35rem;
+}
+
+.how__circle {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 2.5px solid var(--primary-500);
+  box-shadow: 0 18px 40px rgba(124, 78, 243, 0.16), 0 0 0 7px rgba(255, 255, 255, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem;
+  animation: howCircleFloat 4.5s ease-in-out infinite;
+}
+
+.how__step:nth-child(2) .how__circle {
+  animation-delay: 1.5s;
+}
+
+.how__step:nth-child(3) .how__circle {
+  animation-delay: 3s;
+}
+
+.how__circle svg {
+  width: 74px;
+  height: 74px;
+}
+
+.how__otter-img {
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+}
+
+/* Destellos decorativos en el paso 2 */
+.how__sparkles {
+  position: absolute;
+  inset: -18px;
+  pointer-events: none;
+  color: var(--primary-500);
+  animation: howSparkle 3.6s ease-in-out infinite;
+}
+
+/* Conectores de puntos entre paso 1 -> 2 y 2 -> 3 */
+.how__connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 1.35rem;
+}
+
+.how__connector span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--primary-400);
+  animation: howDotFlow 1.8s ease-in-out infinite;
+}
+
+.how__connector span:nth-child(even) {
+  background-color: var(--primary-500);
+}
+
+.how__connector span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.how__connector span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.how__connector span:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.how__step-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin-bottom: 0.45rem;
+  line-height: 1.25;
+}
+
+.how__step-desc {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.58;
+  max-width: 24ch;
+}
+
+@media (min-width: 768px) {
+  .how__steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .how__connector {
+    position: absolute;
+    top: 122px;
+    right: -34px;
+    margin-top: 0;
+    flex-direction: row;
+    gap: 8px;
+    z-index: 2;
+  }
+
+  .how__circle {
+    width: 144px;
+    height: 144px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .how .split-band--visual-left {
+    grid-template-columns: 1.32fr 0.82fr;
+    gap: clamp(3.5rem, 5vw, 7.5rem);
+  }
+
+  .how__steps {
+    gap: 2.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .how__circle {
+    width: 158px;
+    height: 158px;
+  }
+
+  .how__circle svg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .how__otter-img {
+    width: 108px;
+    height: 108px;
+  }
+
+  .how__connector {
+    top: 130px;
+    right: -40px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .how__steps {
+    gap: 3.25rem;
+  }
+
+  .how__circle {
+    width: 174px;
+    height: 174px;
+  }
+
+  .how__circle svg {
+    width: 86px;
+    height: 86px;
+  }
+
+  .how__otter-img {
+    width: 118px;
+    height: 118px;
+  }
+
+  .how__connector {
+    top: 138px;
+    right: -46px;
+    gap: 9px;
+  }
+
+  .how__step-title {
+    font-size: 1.28rem;
+  }
+
+  .how__step-desc {
+    font-size: 0.98rem;
+  }
+}

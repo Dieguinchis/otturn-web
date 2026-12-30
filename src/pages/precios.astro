@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Pricing from '@sections/Pricing.astro';
+import FAQ from '@sections/FAQ.astro';
+import FinalCTA from '@sections/FinalCTA.astro';
+import '@styles/sections/inner-pages.css';
+---
+
+<BaseLayout
+  title="Planes y Precios — Sistema de Turnos Online OtterTurn"
+  description="Compará los planes de OtterTurn: Plan Simple, Plan Personalization y Sitio Web Custom con dominio propio desarrollado por Otterly."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__content">
+        <h1 class="page-hero__title">
+          Planes pensados para <span>crecer</span> con tu negocio
+        </h1>
+        <p class="page-hero__desc">
+          Sin comisiones por reserva. Arrancá con tu agenda + Sitio Simple y sumá automatizaciones
+          avanzadas o Sitio Personalizado con dominio propio cuando quieras.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Pricing />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-header__title">Todo lo que incluye cada plan</h2>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Funcionalidad</th>
+              <th>Plan Simple</th>
+              <th>Personalization</th>
+              <th>Sitio Custom</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Onboarding inteligente precargado por rubro</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+            </tr>
+            <tr>
+              <td>Agenda mensual/diaria + bloqueo de feriados</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+            </tr>
+            <tr>
+              <td>Dashboard de facturación, pagos y rankings</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+            </tr>
+            <tr>
+              <td>Equipo, horarios, servicios y base de clientes</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+            </tr>
+            <tr>
+              <td>Sitio Web Simple de reservas + Código QR</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+            </tr>
+            <tr>
+              <td>Recordatorios automáticos avanzados y campañas</td>
+              <td class="compare-table__no">—</td>
+              <td class="compare-table__yes">✓</td>
+              <td class="compare-table__yes">✓</td>
+            </tr>
+            <tr>
+              <td>Sitio Personalizado (custom), dominio propio y fotos por servicio</td>
+              <td class="compare-table__no">—</td>
+              <td class="compare-table__no">—</td>
+              <td class="compare-table__yes">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <FAQ />
+  <FinalCTA />
+</BaseLayout>

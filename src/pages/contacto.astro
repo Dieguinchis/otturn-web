@@ -1,0 +1,154 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Button from '@components/Button.astro';
+import { RUBROS } from '@data/rubros';
+import { SITE, getWhatsAppUrl } from '@constants/site';
+import '@styles/sections/inner-pages.css';
+
+const directWa = getWhatsAppUrl('Hola! Quiero coordinar una demo de OtterTurn.');
+---
+
+<BaseLayout
+  title="Contacto y Demo — OtterTurn"
+  description="Escribinos para implementar OtterTurn en tu peluquería, barbería, centro de estética, spa o consultorio. Respuesta directa por WhatsApp o correo."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__content">
+        <h1 class="page-hero__title">
+          Solicitá tu <span>demo de OtterTurn</span>
+        </h1>
+        <p class="page-hero__desc">
+          Contanos sobre tu negocio y te mostramos en pocos minutos cómo queda tu agenda online, tu
+          código QR y tu panel de gestión.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <form class="contact-form" id="contact-form" data-whatsapp={SITE.whatsappNumber}>
+          <div class="contact-field">
+            <label for="name" class="contact-label">Tu nombre</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              class="contact-input"
+              placeholder="Ej. Martín López"
+              required
+            />
+          </div>
+
+          <div class="contact-field">
+            <label for="business" class="contact-label">Nombre de tu negocio</label>
+            <input
+              id="business"
+              name="business"
+              type="text"
+              class="contact-input"
+              placeholder="Ej. Estudio Norte Barbería"
+              required
+            />
+          </div>
+
+          <div class="contact-field">
+            <label for="rubro" class="contact-label">Rubro</label>
+            <select id="rubro" name="rubro" class="contact-select" required>
+              {RUBROS.map((r) => <option value={r.name}>{r.name}</option>)}
+              <option value="Otro negocio con citas">Otro negocio con citas</option>
+            </select>
+          </div>
+
+          <div class="contact-field">
+            <label for="plan" class="contact-label">Plan de interés</label>
+            <select id="plan" name="plan" class="contact-select">
+              <option value="Plan Simple">Plan Simple</option>
+              <option value="Plan Personalization">Plan Personalization</option>
+              <option value="Sitio Web Personalizado (Custom)">
+                Sitio Web Personalizado (Custom)
+              </option>
+              <option value="Aún no estoy seguro, quiero asesoramiento">
+                Aún no estoy seguro, quiero asesoramiento
+              </option>
+            </select>
+          </div>
+
+          <div class="contact-field">
+            <label for="message" class="contact-label">Consulta (opcional)</label>
+            <textarea
+              id="message"
+              name="message"
+              class="contact-textarea"
+              placeholder="Contanos cuántos profesionales trabajan o qué necesitás resolver..."
+            ></textarea>
+          </div>
+
+          <Button type="submit" variant="primary" size="lg" fullWidth>
+            Enviar consulta por WhatsApp
+          </Button>
+        </form>
+      </div>
+
+      <aside class="contact-aside">
+        <div class="contact-info-box">
+          <h2 class="contact-info-title">Atención directa por WhatsApp</h2>
+          <p class="contact-info-text">
+            ¿Preferís escribirnos sin llenar el formulario? Te respondemos rápido para mostrarte
+            una demo real.
+          </p>
+          <a href={directWa} target="_blank" rel="noopener noreferrer" class="contact-info-link">
+            Abrir chat de WhatsApp ↗
+          </a>
+        </div>
+
+        <div class="contact-info-box">
+          <h2 class="contact-info-title">Correo comercial</h2>
+          <p class="contact-info-text">
+            Para propuestas a medida, sitios personalizados o consultas administrativas:
+          </p>
+          <a href={`mailto:${SITE.email}`} class="contact-info-link">{SITE.email}</a>
+        </div>
+
+        <div class="contact-info-box">
+          <h2 class="contact-info-title">Desarrollado por {SITE.creator.name}</h2>
+          <p class="contact-info-text">
+            OtterTurn es un producto creado por el equipo de {SITE.creator.name}. Conocé otros
+            proyectos y trabajos en nuestro portfolio oficial.
+          </p>
+          <a
+            href={SITE.creator.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-info-link"
+          >
+            Visitar portfolio de Otterly ↗
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const waNumber = form.dataset.whatsapp || '5491100000000';
+    const text = [
+      '¡Hola equipo de OtterTurn! Quiero solicitar una demo:',
+      `• Nombre: ${data.get('name')}`,
+      `• Negocio: ${data.get('business')}`,
+      `• Rubro: ${data.get('rubro')}`,
+      `• Plan de interés: ${data.get('plan')}`,
+      data.get('message') ? `• Consulta: ${data.get('message')}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+</script>

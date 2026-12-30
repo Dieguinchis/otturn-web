@@ -1,0 +1,447 @@
+/* ==========================================================================
+   Hero — Diseño Teamanage adaptado a morado OtterTurn (320px - 1440px+)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--nav-height);
+  padding-bottom: clamp(4.5rem, 4rem + 3vw, 7rem);
+  background: radial-gradient(
+      ellipse 60% 55% at 88% 18%,
+      rgba(179, 161, 252, 0.32) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 50% at 10% 82%,
+      rgba(73, 33, 170, 0.42) 0%,
+      transparent 72%
+    ),
+    linear-gradient(150deg, var(--primary-500) 0%, var(--primary-600) 52%, var(--primary-800) 100%);
+  color: #ffffff;
+}
+
+.hero__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero__wave-svg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(105px, 82px + 6vw, 188px);
+}
+
+@keyframes heroWaveA {
+  0%,
+  100% {
+    transform: translateX(-2.5%) translateY(0) scaleX(1.06);
+  }
+  50% {
+    transform: translateX(2.5%) translateY(5px) scaleX(1.06);
+  }
+}
+
+@keyframes heroWaveB {
+  0%,
+  100% {
+    transform: translateX(2.8%) translateY(3px) scaleX(1.07);
+  }
+  50% {
+    transform: translateX(-2.8%) translateY(-4px) scaleX(1.07);
+  }
+}
+
+@keyframes heroWaveC {
+  0%,
+  100% {
+    transform: translateX(-1.8%) translateY(0) scaleX(1.05);
+  }
+  50% {
+    transform: translateX(1.8%) translateY(3px) scaleX(1.05);
+  }
+}
+
+.hero__wave-layer {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.hero__wave-layer--1 {
+  animation: heroWaveA 9s ease-in-out infinite;
+}
+
+.hero__wave-layer--2 {
+  animation: heroWaveB 7s ease-in-out infinite;
+}
+
+.hero__wave-layer--3 {
+  animation: heroWaveC 5.5s ease-in-out infinite;
+}
+
+.hero__container {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: min(1480px, 94vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  align-items: center;
+}
+
+/* ==========================================================================
+   Columna Izquierda: Título bold/light + 2 botones + Scroll down
+   ========================================================================== */
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 540px;
+}
+
+.hero__title {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin-bottom: 1.2rem;
+}
+
+.hero__title strong {
+  display: block;
+  font-weight: 800;
+}
+
+.hero__title span {
+  display: block;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero__desc {
+  font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.62;
+  margin-bottom: 2rem;
+  max-width: 44ch;
+}
+
+.hero__actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hero__btn-light {
+  background-color: #ffffff;
+  color: var(--primary-700);
+  border-color: #ffffff;
+}
+
+.hero__btn-light .c-button__blobs span {
+  background-color: var(--primary-900);
+}
+
+.hero__btn-light:hover {
+  color: #ffffff;
+  border-color: var(--primary-900);
+}
+
+.hero__btn-violet {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.hero__btn-violet .c-button__blobs span {
+  background-color: #ffffff;
+}
+
+.hero__btn-violet:hover {
+  color: var(--primary-700);
+  border-color: #ffffff;
+}
+
+/* Indicador decorativo en esquina inferior izquierda (sin hover ni click) */
+.hero__scroll {
+  display: none;
+  position: absolute;
+  left: clamp(48px, 6.5vw, 112px);
+  bottom: clamp(118px, 14vh, 175px);
+  z-index: 2;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  opacity: 0.62;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__scroll-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Columna Derecha: Círculo blanco + Tablet y Celular 3D en negro mate
+   ========================================================================== */
+
+.hero__visual {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 1.5rem 0.5rem 2.75rem;
+  perspective: 1400px;
+}
+
+/* Gran círculo blanco detrás de los dispositivos para máximo contraste */
+.hero__circle-bg {
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  width: clamp(290px, 68vw, 490px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f7f5ff 100%);
+  box-shadow: 0 28px 70px rgba(31, 13, 82, 0.28);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Destellos sutiles flotantes */
+.hero__spark {
+  position: absolute;
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.58);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__spark--1 {
+  top: 4%;
+  left: 2%;
+  font-size: 1.15rem;
+}
+
+.hero__spark--2 {
+  bottom: 0%;
+  left: 14%;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.hero__spark--3 {
+  top: -2%;
+  right: 12%;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+@keyframes phoneFloat {
+  0%,
+  100% {
+    transform: rotateX(8deg) rotateY(-12deg) rotateZ(11deg) translateY(0);
+  }
+  50% {
+    transform: rotateX(8deg) rotateY(-12deg) rotateZ(11deg) translateY(-10px);
+  }
+}
+
+.hero__tablet {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  margin-left: auto;
+  background: linear-gradient(155deg, #242233 0%, #15141f 62%, #0c0b12 100%);
+  padding: clamp(12px, 1.4vw, 20px);
+  border-radius: clamp(22px, 18px + 1vw, 34px);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  /* Grosor 3D fino en aluminio oscuro mate */
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.16),
+    -1.5px 1.5px 0 #1e1c2b,
+    -3px 3px 0 #13111c,
+    -5px 5px 0 #09080e,
+    -24px 36px 68px rgba(15, 8, 42, 0.42),
+    -8px 14px 24px rgba(0, 0, 0, 0.28);
+  transform: none;
+  transition: transform 420ms var(--ease-smooth);
+}
+
+.hero__tablet-screen {
+  border-radius: clamp(12px, 10px + 0.6vw, 20px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #ffffff;
+}
+
+.hero__tablet-screen img {
+  width: 100%;
+  display: block;
+}
+
+.hero__phone {
+  position: absolute;
+  left: 6%;
+  top: 8%;
+  z-index: 3;
+  width: 34%;
+  max-width: 224px;
+  background: linear-gradient(155deg, #272536 0%, #15141f 62%, #0b0a10 100%);
+  padding: clamp(11px, 1vw, 14px) clamp(7px, 0.8vw, 10px) clamp(8px, 0.8vw, 11px);
+  border-radius: clamp(24px, 20px + 0.8vw, 34px);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  /* Grosor fino negro + sombra profunda flotante */
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.18),
+    -1.5px 1.5px 0 #1f1d2c,
+    -3px 3px 0 #13111c,
+    -4.5px 4.5px 0 #08070d,
+    -24px 48px 60px rgba(12, 6, 36, 0.5),
+    -10px 26px 32px rgba(0, 0, 0, 0.34);
+  transform: rotateX(8deg) rotateY(-12deg) rotateZ(11deg);
+  transform-style: preserve-3d;
+  animation: phoneFloat 5.5s ease-in-out infinite;
+}
+
+.hero__phone::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26%;
+  height: 3.5px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.hero__phone::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 26%;
+  width: 3px;
+  height: 16%;
+  border-radius: 0 3px 3px 0;
+  background-color: #2f2c40;
+}
+
+.hero__phone-screen {
+  border-radius: clamp(15px, 12px + 0.6vw, 24px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #ffffff;
+}
+
+.hero__phone-screen img {
+  width: 100%;
+  display: block;
+}
+
+@media (min-width: 425px) {
+  .hero__actions {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero__tablet {
+    transform: none;
+  }
+
+  .hero__phone {
+    left: 4%;
+    top: 4%;
+    transform: rotateX(10deg) rotateY(-12deg) rotateZ(11deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: 0.82fr 1.28fr;
+    gap: 2.5rem;
+  }
+
+  .hero__scroll {
+    display: inline-flex;
+  }
+
+  .hero__visual {
+    max-width: none;
+    padding: 2rem 0 2.5rem 2rem;
+  }
+
+  .hero__tablet {
+    width: 95%;
+    transform: translateX(4%);
+  }
+
+  .hero__phone {
+    left: 6%;
+    top: 4%;
+    width: 30%;
+    max-width: 240px;
+  }
+
+  .hero__btn-light,
+  .hero__btn-violet {
+    min-width: 156px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero__grid {
+    grid-template-columns: 0.8fr 1.32fr;
+    gap: 3.5rem;
+  }
+
+  .hero__tablet {
+    width: 100%;
+    transform: translateX(6%);
+  }
+
+  .hero__phone {
+    left: 5%;
+    top: 2%;
+    max-width: 260px;
+  }
+}

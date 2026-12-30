@@ -1,0 +1,388 @@
+---
+import { Image } from 'astro:assets';
+import agendaPc from '@images/mockups/agenda_pc.png';
+import dashboardPc from '@images/mockups/dashboard_pc.png';
+import dashboardMobile from '@images/mockups/dashboard_mobile.png';
+import servicesPc from '@images/mockups/services_pc.png';
+import servicesMobile from '@images/mockups/services_mobile.png';
+import '@styles/sections/modules.css';
+
+interface InfoBlock {
+  title: string;
+  desc: string;
+  icon: 'chart' | 'wallet' | 'globe' | 'trophy' | 'calendar' | 'lock' | 'check' | 'clock' | 'tag' | 'grid' | 'image' | 'spark' | 'users' | 'user' | 'history' | 'star';
+}
+
+interface PanelModule {
+  id: string;
+  label: string;
+  left: [InfoBlock, InfoBlock];
+  right: [InfoBlock, InfoBlock];
+}
+
+const PANEL_MODULES: PanelModule[] = [
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    left: [
+      {
+        title: 'Ingresos en tiempo real',
+        desc: 'Visualizá facturación realizada vs. esperada y evolución diaria sin planillas manuales.',
+        icon: 'chart',
+      },
+      {
+        title: 'Desglose por medio de pago',
+        desc: 'Controlá cuánto ingresó en efectivo, transferencia, débito o crédito al instante.',
+        icon: 'wallet',
+      },
+    ],
+    right: [
+      {
+        title: 'Origen de cada reserva',
+        desc: 'Identificá qué canal trae más clientes: sitio web, WhatsApp, teléfono o local.',
+        icon: 'globe',
+      },
+      {
+        title: 'Rankings y ocupación',
+        desc: 'Medí ticket promedio, servicios más pedidos y rendimiento de cada profesional.',
+        icon: 'trophy',
+      },
+    ],
+  },
+  {
+    id: 'agenda',
+    label: 'Agenda',
+    left: [
+      {
+        title: 'Vista mensual y diaria',
+        desc: 'Leé tus huecos disponibles en segundos y evitá superposiciones en horarios pico.',
+        icon: 'calendar',
+      },
+      {
+        title: 'Bloqueo de feriados',
+        desc: 'Desactivá días no laborables o vacaciones para que nadie reserve cuando estás cerrado.',
+        icon: 'lock',
+      },
+    ],
+    right: [
+      {
+        title: 'Estados completos',
+        desc: 'Marcá cada cita como Pendiente, Confirmada, Completada, Cancelada o No asistió.',
+        icon: 'check',
+      },
+      {
+        title: 'Carga manual rápida',
+        desc: 'Registrá turnos presenciales o telefónicos y reprogramalos con un clic.',
+        icon: 'clock',
+      },
+    ],
+  },
+  {
+    id: 'services',
+    label: 'Servicios',
+    left: [
+      {
+        title: 'Precios y duraciones',
+        desc: 'Definí tiempo exacto en minutos y valor de cada prestación para calcular la agenda sola.',
+        icon: 'tag',
+      },
+      {
+        title: 'Categorías ordenadas',
+        desc: 'Agrupá tus servicios de forma clara para que el cliente encuentre lo que busca rápido.',
+        icon: 'grid',
+      },
+    ],
+    right: [
+      {
+        title: 'Fotos y descripción',
+        desc: 'Mostrá resultados reales y detalles claros de cada servicio antes de reservar.',
+        icon: 'image',
+      },
+      {
+        title: 'Activación en un clic',
+        desc: 'Pausá o reactivá cualquier servicio temporalmente sin borrarlo del catálogo.',
+        icon: 'spark',
+      },
+    ],
+  },
+  {
+    id: 'team',
+    label: 'Equipo y Clientes',
+    left: [
+      {
+        title: 'Staff sincronizado',
+        desc: 'Asigná qué servicios realiza cada profesional y organizá sus jornadas laborales.',
+        icon: 'users',
+      },
+      {
+        title: 'Horarios individuales',
+        desc: 'Cada miembro tiene su propia disponibilidad conectada con los días abiertos del local.',
+        icon: 'clock',
+      },
+    ],
+    right: [
+      {
+        title: 'Historial automático',
+        desc: 'Cada reserva suma a la ficha del cliente con visitas previas y datos de contacto.',
+        icon: 'history',
+      },
+      {
+        title: 'Clientes frecuentes',
+        desc: 'Identificá clientes nuevos, habituales y VIP para darles mejor seguimiento.',
+        icon: 'star',
+      },
+    ],
+  },
+];
+---
+
+<section id="modulos" class="section modules">
+  <div class="container modules__container">
+    <div class="modules__header reveal">
+      <h2 class="modules__title">
+        Todo tu negocio en <span>un solo panel</span>
+      </h2>
+      <p class="modules__subtitle">
+        Elegí qué sección del panel querés explorar y alterná entre vista celular o tablet.
+      </p>
+
+      <!-- 1. Opciones para elegir qué módulo ver -->
+      <div class="modules__tabs" role="tablist" aria-label="Elegir módulo del panel">
+        {
+          PANEL_MODULES.map((mod, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class={`modules__tab ${idx === 0 ? 'is-active' : ''}`}
+              data-module-opt={mod.id}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {mod.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- 2. Selector Celular / Tablet debajo de las opciones -->
+      <div class="modules__device-switch" role="group" aria-label="Elegir dispositivo">
+        <button
+          type="button"
+          class="modules__device-btn is-active"
+          data-device-btn="phone"
+          aria-pressed="true"
+        >
+          Celular
+        </button>
+        <button
+          type="button"
+          class="modules__device-btn"
+          data-device-btn="tablet"
+          aria-pressed="false"
+        >
+          Tablet
+        </button>
+      </div>
+    </div>
+
+    <div class="modules__hub" data-modules-hub data-device="phone">
+      <!-- Columna Izquierda: información contextual del módulo activo (sin fondo ni botón) -->
+      <div class="modules__col modules__col--left">
+        {
+          PANEL_MODULES.map((mod, idx) => (
+            <div
+              class={`modules__info-group ${idx === 0 ? 'is-active' : ''}`}
+              data-module-info={mod.id}
+              hidden={idx !== 0}
+            >
+              {mod.left.map((item) => (
+                <div class="modules__option">
+                  <span class="modules__opt-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      {item.icon === 'chart' && <><path d="M3 3v18h18" /><path d="M7 16v-5" /><path d="M12 16V8" /><path d="M17 16v-9" /></>}
+                      {item.icon === 'wallet' && <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></>}
+                      {item.icon === 'calendar' && <><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></>}
+                      {item.icon === 'lock' && <><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>}
+                      {item.icon === 'tag' && <><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><line x1="7" y1="7" x2="7.01" y2="7" /></>}
+                      {item.icon === 'grid' && <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></>}
+                      {item.icon === 'users' && <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></>}
+                      {item.icon === 'clock' && <><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>}
+                    </svg>
+                  </span>
+                  <h3 class="modules__opt-title">{item.title}</h3>
+                  <p class="modules__opt-desc">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Centro: Gran círculo morado + Dispositivo negro (Celular o Tablet) -->
+      <div class="modules__center reveal">
+        <div class="modules__circle-ring" aria-hidden="true"></div>
+        <div class="modules__circle" aria-hidden="true"></div>
+
+        <div class="modules__device" data-device-frame>
+          <span class="modules__device-speaker" aria-hidden="true"></span>
+          <div class="modules__device-screen">
+            <!-- Dashboard -->
+            <div class="modules__screen is-active" data-module-screen="dashboard">
+              <Image
+                src={dashboardMobile}
+                alt="Dashboard móvil de OtterTurn"
+                width={420}
+                class="modules__img modules__img--phone"
+              />
+              <Image
+                src={dashboardPc}
+                alt="Dashboard en tablet de OtterTurn"
+                width={960}
+                class="modules__img modules__img--tablet"
+              />
+            </div>
+
+            <!-- Agenda -->
+            <div class="modules__screen" data-module-screen="agenda" hidden>
+              <Image
+                src={agendaPc}
+                alt="Agenda online de OtterTurn"
+                width={960}
+                class="modules__img modules__img--both"
+              />
+            </div>
+
+            <!-- Servicios -->
+            <div class="modules__screen" data-module-screen="services" hidden>
+              <Image
+                src={servicesMobile}
+                alt="Servicios en celular de OtterTurn"
+                width={420}
+                class="modules__img modules__img--phone"
+              />
+              <Image
+                src={servicesPc}
+                alt="Servicios en tablet de OtterTurn"
+                width={960}
+                class="modules__img modules__img--tablet"
+              />
+            </div>
+
+            <!-- Equipo y Clientes -->
+            <div class="modules__screen" data-module-screen="team" hidden>
+              <div class="modules__ui-preview">
+                <p class="modules__ui-heading">Equipo y Clientes</p>
+                <div class="modules__ui-item">
+                  <span class="modules__ui-avatar">MR</span>
+                  <div>
+                    <strong>Matías Romero</strong>
+                    <span>09:00 – 19:00 · Mar a Sáb</span>
+                  </div>
+                </div>
+                <div class="modules__ui-item">
+                  <span class="modules__ui-avatar">VC</span>
+                  <div>
+                    <strong>Valentina Cruz</strong>
+                    <span>10:00 – 20:00 · Lun a Sáb</span>
+                  </div>
+                </div>
+                <div class="modules__ui-item">
+                  <span class="modules__ui-avatar">LM</span>
+                  <div>
+                    <strong>Lucas Méndez</strong>
+                    <span>Cliente · 12 turnos</span>
+                  </div>
+                </div>
+                <div class="modules__ui-item">
+                  <span class="modules__ui-avatar">SR</span>
+                  <div>
+                    <strong>Sofía Roldán</strong>
+                    <span>Cliente · 7 turnos</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: información contextual del módulo activo (sin fondo ni botón) -->
+      <div class="modules__col modules__col--right">
+        {
+          PANEL_MODULES.map((mod, idx) => (
+            <div
+              class={`modules__info-group ${idx === 0 ? 'is-active' : ''}`}
+              data-module-info={mod.id}
+              hidden={idx !== 0}
+            >
+              {mod.right.map((item) => (
+                <div class="modules__option">
+                  <span class="modules__opt-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      {item.icon === 'globe' && <><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></>}
+                      {item.icon === 'trophy' && <><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></>}
+                      {item.icon === 'check' && <><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></>}
+                      {item.icon === 'clock' && <><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>}
+                      {item.icon === 'image' && <><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></>}
+                      {item.icon === 'spark' && <><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></>}
+                      {item.icon === 'history' && <><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></>}
+                      {item.icon === 'star' && <><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></>}
+                    </svg>
+                  </span>
+                  <h3 class="modules__opt-title">{item.title}</h3>
+                  <p class="modules__opt-desc">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const hub = document.querySelector<HTMLElement>('[data-modules-hub]');
+  const optBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-module-opt]'));
+  const screens = Array.from(document.querySelectorAll<HTMLElement>('[data-module-screen]'));
+  const infoGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-module-info]'));
+  const deviceBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-device-btn]'));
+
+  optBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.moduleOpt;
+      if (!target) return;
+
+      optBtns.forEach((b) => {
+        const active = b.dataset.moduleOpt === target;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+
+      screens.forEach((sc) => {
+        const active = sc.dataset.moduleScreen === target;
+        sc.classList.toggle('is-active', active);
+        sc.hidden = !active;
+      });
+
+      infoGroups.forEach((group) => {
+        const active = group.dataset.moduleInfo === target;
+        group.classList.toggle('is-active', active);
+        group.hidden = !active;
+      });
+    });
+  });
+
+  deviceBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.deviceBtn;
+      if (!mode || !hub) return;
+
+      hub.dataset.device = mode;
+      deviceBtns.forEach((b) => {
+        const active = b.dataset.deviceBtn === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+</script>

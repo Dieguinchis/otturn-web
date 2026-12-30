@@ -1,0 +1,27 @@
+---
+import Button from '@components/Button.astro';
+import '@styles/sections/final-cta.css';
+---
+
+<section class="section final-cta" aria-label="Llamado a la acción final">
+  <div class="container">
+    <div class="final-cta__card reveal">
+      <div class="final-cta__rings" aria-hidden="true"></div>
+
+      <div class="final-cta__content">
+        <h2 class="final-cta__title">¿Listo para ordenar tus turnos?</h2>
+
+        <p class="final-cta__desc">
+          Automatizá tus reservas online, reducí ausencias y dale a tus clientes una experiencia
+          moderna desde el primer día.
+        </p>
+
+        <div class="final-cta__action">
+          <Button href="/contacto" size="lg" class="final-cta__btn">
+            Contactar ahora
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

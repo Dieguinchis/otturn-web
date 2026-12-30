@@ -1,0 +1,59 @@
+---
+import Button from '@components/Button.astro';
+import { PRICING_PLANS } from '@data/pricing';
+import { getWhatsAppUrl } from '@constants/site';
+import '@styles/sections/pricing.css';
+---
+
+<section id="precios" class="section pricing">
+  <div class="container pricing__body">
+    <div class="pricing__header reveal">
+      <h2 class="pricing__title">Planes <span>simples</span></h2>
+      <p class="pricing__subtitle">Sin comisiones por turno. Elegí el nivel que necesita tu negocio.</p>
+    </div>
+
+    <div class="pricing__grid">
+      {
+        PRICING_PLANS.map((plan) => (
+          <article class={`pricing__card reveal ${plan.featured ? 'pricing__card--featured' : ''}`}>
+            <div class="pricing__top">
+              <div class="pricing__head">
+                <h3 class="pricing__name">{plan.name}</h3>
+              </div>
+              <p class="pricing__desc">{plan.description}</p>
+
+              <div class="pricing__price-row">
+                <p class="pricing__price">{plan.priceLabel}</p>
+                <p class="pricing__subtext">{plan.priceSubtext}</p>
+              </div>
+
+              <ul class="pricing__list">
+                {plan.features.map((feat) => (
+                  <li class="pricing__item">
+                    <span class="pricing__dot" aria-hidden="true"></span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <Button
+              href={getWhatsAppUrl(plan.ctaMessage)}
+              size="sm"
+              fullWidth
+              external
+            >
+              {plan.ctaLabel}
+            </Button>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="pricing__note reveal">
+      ¿Querés ver la comparativa completa de funciones? Visitá nuestra{' '}
+      <a href="/precios" class="text-link">página detallada de planes</a> o{' '}
+      <a href="/contacto" class="text-link">hablá con nosotros</a>.
+    </p>
+  </div>
+</section>

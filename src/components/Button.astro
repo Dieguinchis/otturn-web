@@ -1,0 +1,63 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'dark-outline' | 'white';
+  size?: 'sm' | 'md' | 'lg';
+  fullWidth?: boolean;
+  external?: boolean;
+  smooth?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  fullWidth = false,
+  external = false,
+  smooth = false,
+  type = 'button',
+  class: className = '',
+} = Astro.props;
+
+const classes = [
+  'btn',
+  'c-button',
+  'c-button--gooey',
+  `btn--${variant}`,
+  `btn--${size}`,
+  fullWidth ? 'btn--full' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class={classes}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      data-smooth-link={smooth ? '' : undefined}
+    >
+      <slot />
+      <span class="c-button__blobs" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </a>
+  ) : (
+    <button type={type} class={classes}>
+      <slot />
+      <span class="c-button__blobs" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  )
+}

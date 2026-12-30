@@ -1,0 +1,51 @@
+---
+import { SITE } from '@constants/site';
+import { buildCanonical, buildTitle, type SEOProps } from '@utils/seo';
+
+interface Props extends SEOProps {}
+
+const {
+  title,
+  description = SITE.description,
+  canonical,
+  image = '/og-image.png',
+  noindex = false,
+  type = 'website',
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = buildTitle(title);
+const canonicalUrl = canonical ?? buildCanonical(Astro.url.pathname);
+const imageUrl = image.startsWith('http') ? image : `${SITE.url.replace(/\/$/, '')}${image}`;
+
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta name="author" content={SITE.creator.name} />
+<meta name="theme-color" content="#7c4ef3" />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph / WhatsApp / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={`${SITE.name} — ${SITE.tagline}`} />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{
+  schemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@sections/Hero.astro';
+import OnboardingSteps from '@sections/OnboardingSteps.astro';
+import ModulesShowcase from '@sections/ModulesShowcase.astro';
+import BookingSitePromo from '@sections/BookingSitePromo.astro';
+import Pricing from '@sections/Pricing.astro';
+import FAQ from '@sections/FAQ.astro';
+import FinalCTA from '@sections/FinalCTA.astro';
+import { FAQ_ITEMS } from '@data/faq';
+import { getFaqSchema, getSoftwareApplicationSchema } from '@utils/seo';
+
+const schemas = [getSoftwareApplicationSchema(), getFaqSchema(FAQ_ITEMS)];
+---
+
+<BaseLayout
+  title="OtterTurn — Sistema de Turnos Online y Agenda 24/7"
+  description="Gestioná tu agenda online 24/7 con OtterTurn (by Otterly). Sitio web propio con código QR, onboarding precargado por rubro y control total de tu negocio."
+  jsonLd={schemas}
+  purpleHero
+>
+  <Hero />
+  <OnboardingSteps />
+  <ModulesShowcase />
+  <BookingSitePromo />
+  <Pricing />
+  <FAQ />
+  <FinalCTA />
+</BaseLayout>

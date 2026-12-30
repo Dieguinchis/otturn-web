@@ -1,0 +1,135 @@
+---
+import '@styles/tokens.css';
+import '@styles/global.css';
+import '@styles/components/button.css';
+import SEO from '@components/SEO.astro';
+import Navbar from '@components/Navbar.astro';
+import Footer from '@components/Footer.astro';
+import type { SEOProps } from '@utils/seo';
+
+interface Props extends SEOProps {
+  purpleHero?: boolean;
+}
+
+const { purpleHero = false, ...seoProps } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="/logo-nutria.jpg" />
+    <link rel="apple-touch-icon" href="/logo-nutria.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <SEO {...seoProps} />
+  </head>
+  <body>
+    <Navbar overPurple={purpleHero} />
+    <main id="contenido-principal">
+      <slot />
+    </main>
+    <Footer />
+
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      version="1.1"
+      class="goo-filter-svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"></feGaussianBlur>
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
+            result="goo"
+          ></feColorMatrix>
+          <feBlend in="SourceGraphic" in2="goo"></feBlend>
+        </filter>
+      </defs>
+    </svg>
+
+    <script>
+      // 1. Transición fluida del navbar al bajar un poquito
+      const navbar = document.querySelector('[data-navbar]');
+      const toggleBtn = document.querySelector('[data-menu-toggle]');
+      const mobileMenu = document.querySelector('[data-mobile-menu]');
+
+      const updateNavbarScroll = () => {
+        if (!navbar) return;
+        navbar.classList.toggle('is-scrolled', window.scrollY > 28);
+      };
+      updateNavbarScroll();
+      window.addEventListener('scroll', updateNavbarScroll, { passive: true });
+
+      // 2. Menú hamburguesa accesible
+      const closeMenu = () => {
+        if (!toggleBtn || !mobileMenu) return;
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      };
+
+      toggleBtn?.addEventListener('click', () => {
+        const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+        toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        mobileMenu?.classList.toggle('is-open', !isOpen);
+        mobileMenu?.setAttribute('aria-hidden', String(isOpen));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      // 3. Scroll suave personalizado al seleccionar una sección del navbar o footer
+      document.querySelectorAll('a[data-smooth-link]').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+          const href = anchor.getAttribute('href');
+          if (!href || !href.includes('#')) {
+            closeMenu();
+            return;
+          }
+
+          const url = new URL(href, window.location.origin);
+          const samePage =
+            url.pathname === window.location.pathname ||
+            (url.pathname === '/' && window.location.pathname === '/index.html');
+
+          if (samePage && url.hash) {
+            const target = document.querySelector(url.hash);
+            if (target) {
+              event.preventDefault();
+              closeMenu();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              history.pushState(null, '', url.hash);
+            }
+          } else {
+            closeMenu();
+          }
+        });
+      });
+
+      // 4. Animación fluida de entrada y salida al desplazarse (arriba y abajo)
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length > 0) {
+        document.documentElement.classList.add('js-enabled');
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              entry.target.classList.toggle('is-visible', entry.isIntersecting);
+            });
+          },
+          { threshold: 0.12, rootMargin: '-40px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+---
+import { FAQ_ITEMS } from '@data/faq';
+import '@styles/sections/faq.css';
+---
+
+<section id="faq" class="section faq">
+  <div class="container">
+    <div class="faq__header reveal">
+      <h2 class="faq__title">Preguntas <span>frecuentes</span></h2>
+
+      <p class="faq__desc">
+        Todo lo que necesitás saber sobre OtterTurn. ¿No encontrás lo que buscás?
+      </p>
+
+      <a href="/contacto" class="faq__chat-link">Chateá con nosotros</a>
+    </div>
+
+    <div class="faq__list" data-faq-accordion>
+      {
+        FAQ_ITEMS.map((item, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          const panelId = `faq-panel-${idx + 1}`;
+          const btnId = `faq-btn-${idx + 1}`;
+          return (
+            <div class="faq__item reveal" data-faq-item>
+              <button
+                type="button"
+                id={btnId}
+                class="faq__trigger"
+                aria-expanded="false"
+                aria-controls={panelId}
+                data-faq-trigger
+              >
+                <span class="faq__num" aria-hidden="true">{num}</span>
+                <span class="faq__question-text">{item.question}</span>
+                <span class="faq__icon" aria-hidden="true">
+                  <span class="faq__icon-bar faq__icon-bar--h"></span>
+                  <span class="faq__icon-bar faq__icon-bar--v"></span>
+                </span>
+              </button>
+
+              <div
+                id={panelId}
+                class="faq__panel"
+                role="region"
+                aria-labelledby={btnId}
+                data-faq-panel
+              >
+                <div class="faq__panel-inner">
+                  <p class="faq__answer">{item.answer}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const faqRoot = document.querySelector('[data-faq-accordion]');
+  if (faqRoot) {
+    const items = Array.from(faqRoot.querySelectorAll<HTMLElement>('[data-faq-item]'));
+
+    items.forEach((item) => {
+      const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+
+        // Cierra suavemente cualquier otra pregunta abierta
+        items.forEach((other) => {
+          if (other !== item && other.classList.contains('is-open')) {
+            other.classList.remove('is-open');
+            other
+              .querySelector<HTMLButtonElement>('[data-faq-trigger]')
+              ?.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        item.classList.toggle('is-open', !isOpen);
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+  }
+</script>

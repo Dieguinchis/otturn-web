@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import logoCompleto from '@images/brand/logo_completo.png';
+import '@styles/sections/onboarding.css';
+---
+
+<section id="como-funciona" class="section how">
+  <div class="container">
+    <div class="split-band split-band--visual-left">
+      <!-- Lado derecho (parte blanca): Título y descripción ampliada con info nueva -->
+      <div class="split-band__copy reveal">
+        <h2 class="split-band__title">Cómo funciona</h2>
+        <p class="split-band__desc">
+          Desde el primer acceso tu cuenta cuenta con seguridad guiada: cambio obligatorio de
+          contraseña provisoria y aceptación de Términos y Política de Privacidad. Luego elegís tu
+          rubro para recibir un catálogo sugerido listo para editar en minutos, sin arrancar jamás
+          con un panel vacío y con acompañamiento directo para dejar tu negocio operativo el mismo
+          día.
+        </p>
+      </div>
+
+      <!-- Lado izquierdo (parte lavanda): 3 círculos conectados -->
+      <div class="split-band__showcase reveal">
+        <ol class="how__steps">
+          <li class="how__step">
+            <span class="how__num" aria-hidden="true">1</span>
+            <div class="how__circle-wrap">
+              <div class="how__circle">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="10" y="14" width="44" height="40" rx="10" fill="#f3f0ff" stroke="#7c4ef3" stroke-width="2.5" />
+                  <path d="M10 24h44" stroke="#7c4ef3" stroke-width="2.5" />
+                  <rect x="10" y="14" width="44" height="10" rx="4" fill="#7c4ef3" />
+                  <rect x="20" y="8" width="5" height="11" rx="2.5" fill="#4921aa" />
+                  <rect x="39" y="8" width="5" height="11" rx="2.5" fill="#4921aa" />
+                  <rect x="18" y="31" width="7" height="7" rx="2" fill="#d5caff" />
+                  <rect x="28.5" y="31" width="7" height="7" rx="2" fill="#7c4ef3" />
+                  <rect x="39" y="31" width="7" height="7" rx="2" fill="#d5caff" />
+                  <rect x="18" y="42" width="7" height="6" rx="2" fill="#d5caff" />
+                  <rect x="28.5" y="42" width="7" height="6" rx="2" fill="#d5caff" />
+                  <rect x="39" y="42" width="7" height="6" rx="2" fill="#b3a1fc" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="how__step-title">Elegís tu rubro</h3>
+            <p class="how__step-desc">
+              Precargamos categorías, servicios, precios y duraciones editables en minutos.
+            </p>
+            <div class="how__connector" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </li>
+
+          <li class="how__step">
+            <span class="how__num" aria-hidden="true">2</span>
+            <div class="how__circle-wrap">
+              <svg class="how__sparkles" viewBox="0 0 170 170" fill="none" aria-hidden="true">
+                <path d="M126 20l6-10M138 30l12-4M140 44l10 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M40 148l-8 10M28 136l-12 5M24 122l-10-3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+              <div class="how__circle">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="18" y="8" width="28" height="48" rx="7" fill="#f3f0ff" stroke="#7c4ef3" stroke-width="2.5" />
+                  <line x1="27" y1="14" x2="37" y2="14" stroke="#b3a1fc" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="32" cy="33" r="10" fill="#eaf7ef" stroke="#1e7040" stroke-width="2.2" />
+                  <path d="M27.5 33.2l3 3 6-6.2" stroke="#1e7040" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="32" cy="50" r="2" fill="#7c4ef3" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="how__step-title">Activás tu link y QR</h3>
+            <p class="how__step-desc">
+              Compartís tu link o QR y tus clientes reciben confirmaciones por WhatsApp y Email.
+            </p>
+            <div class="how__connector" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </li>
+
+          <li class="how__step">
+            <span class="how__num" aria-hidden="true">3</span>
+            <div class="how__circle-wrap">
+              <div class="how__circle">
+                <Image
+                  src={logoCompleto}
+                  alt="Mascota de OtterTurn celebrando reservas confirmadas"
+                  width={168}
+                  height={168}
+                  class="how__otter-img"
+                />
+              </div>
+            </div>
+            <h3 class="how__step-title">Turnos 24/7 sin caos</h3>
+            <p class="how__step-desc">
+              Tus clientes reservan solos y vos controlás agenda y facturación al instante.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

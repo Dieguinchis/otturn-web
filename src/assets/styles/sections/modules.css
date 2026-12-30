@@ -1,0 +1,395 @@
+/* ==========================================================================
+   ModulesShowcase — Selector superior + Círculo morado central + Info lateral
+   ========================================================================== */
+
+.modules__container {
+  max-width: min(1560px, 95vw);
+}
+
+.modules__header {
+  text-align: center;
+  max-width: 960px;
+  margin-inline: auto;
+  margin-bottom: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modules__title {
+  font-size: clamp(1.85rem, 1.35rem + 1.9vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--text-strong);
+  margin-bottom: 0.75rem;
+}
+
+.modules__title span {
+  color: var(--primary-600);
+}
+
+.modules__subtitle {
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.06rem);
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.4rem;
+}
+
+/* 1. Opciones superiores para elegir qué módulo ver */
+.modules__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 5px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  border: 1px solid rgba(124, 78, 243, 0.14);
+  box-shadow: 0 10px 26px -8px rgba(73, 33, 170, 0.12);
+  margin-bottom: 0.85rem;
+}
+
+.modules__tab {
+  padding: 0.52rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background-color 240ms var(--ease-smooth),
+    color 220ms var(--ease-smooth),
+    box-shadow 240ms var(--ease-smooth);
+}
+
+.modules__tab:hover:not(.is-active) {
+  color: var(--primary-700);
+  background-color: rgba(124, 78, 243, 0.08);
+}
+
+.modules__tab.is-active {
+  background-color: var(--primary-500);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(124, 78, 243, 0.28);
+}
+
+/* 2. Switch Celular / Tablet debajo de las opciones */
+.modules__device-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(124, 78, 243, 0.08);
+}
+
+.modules__device-btn {
+  padding: 0.38rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: background-color 220ms var(--ease-smooth),
+    color 200ms var(--ease-smooth),
+    box-shadow 220ms var(--ease-smooth);
+}
+
+.modules__device-btn:hover:not(.is-active) {
+  color: var(--primary-700);
+}
+
+.modules__device-btn.is-active {
+  background-color: #ffffff;
+  color: var(--primary-700);
+  box-shadow: 0 4px 12px rgba(73, 33, 170, 0.12);
+}
+
+/* Layout simétrico: Info Izquierda | Centro (Círculo + Dispositivo) | Info Derecha */
+.modules__hub {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+  align-items: center;
+}
+
+.modules__info-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.modules__info-group[hidden] {
+  display: none;
+}
+
+@keyframes infoFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modules__info-group.is-active {
+  animation: infoFade 300ms var(--ease-smooth);
+}
+
+/* Bloques de texto informativos limpios (sin background ni comportamiento de botón) */
+.modules__option {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.modules__opt-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background-color: var(--primary-100);
+  color: var(--primary-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.3rem;
+}
+
+.modules__opt-title {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.22;
+}
+
+.modules__opt-desc {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  line-height: 1.62;
+}
+
+/* Centro: Gran círculo morado estilo Hero + aro punteado + dispositivo negro */
+.modules__center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 490px;
+  padding: 1.5rem 0.5rem;
+}
+
+.modules__circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(290px, 64vw, 420px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--primary-500) 0%, var(--primary-600) 55%, var(--primary-800) 100%);
+  box-shadow: 0 28px 64px -16px rgba(73, 33, 170, 0.42);
+  z-index: 0;
+  transition: width 360ms var(--ease-smooth);
+}
+
+.modules__circle-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(326px, 72vw, 466px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(124, 78, 243, 0.34);
+  z-index: 0;
+  pointer-events: none;
+  transition: width 360ms var(--ease-smooth);
+}
+
+/* Dispositivo negro mate (mismo estilo que el Hero) */
+.modules__device {
+  position: relative;
+  z-index: 2;
+  width: 266px;
+  padding: 13px 9px 10px;
+  border-radius: 34px;
+  background: linear-gradient(155deg, #272536 0%, #15141f 62%, #0b0a10 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.18),
+    0 28px 60px -12px rgba(26, 24, 40, 0.42);
+  transition: width 360ms var(--ease-smooth),
+    padding 360ms var(--ease-smooth),
+    border-radius 360ms var(--ease-smooth);
+}
+
+.modules__device-speaker {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26%;
+  height: 3.5px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.22);
+  transition: opacity 220ms var(--ease-smooth);
+}
+
+.modules__device-screen {
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-radius 360ms var(--ease-smooth);
+}
+
+@keyframes screenFade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modules__screen.is-active {
+  animation: screenFade 280ms var(--ease-smooth);
+}
+
+.modules__img {
+  width: 100%;
+  display: block;
+}
+
+/* Modo Celular (por defecto) */
+.modules__hub[data-device='phone'] .modules__img--tablet {
+  display: none;
+}
+
+/* Modo Tablet: el dispositivo se ensancha suavemente a horizontal */
+.modules__hub[data-device='tablet'] .modules__device {
+  width: min(460px, 100%);
+  padding: 14px;
+  border-radius: 26px;
+}
+
+.modules__hub[data-device='tablet'] .modules__device-speaker {
+  opacity: 0;
+}
+
+.modules__hub[data-device='tablet'] .modules__device-screen {
+  border-radius: 16px;
+}
+
+.modules__hub[data-device='tablet'] .modules__img--phone {
+  display: none;
+}
+
+/* Vista UI interna para Equipo y Clientes */
+.modules__ui-preview {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f7fc 100%);
+}
+
+.modules__ui-heading {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--primary-700);
+  margin-bottom: 0.15rem;
+}
+
+.modules__ui-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid rgba(124, 78, 243, 0.1);
+}
+
+.modules__ui-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-700) 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modules__ui-item div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.modules__ui-item strong {
+  font-size: 0.82rem;
+  color: var(--text-strong);
+}
+
+.modules__ui-item span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .modules__tabs {
+    border-radius: var(--radius-pill);
+  }
+
+  .modules__info-group {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Columnas fijas: cambiar entre Celular y Tablet nunca mueve las columnas laterales ni la altura */
+  .modules__hub {
+    grid-template-columns: 0.68fr 1.64fr 0.68fr;
+    gap: clamp(2.25rem, 3.5vw, 4.25rem);
+  }
+
+  .modules__info-group {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .modules__center {
+    height: 620px;
+    min-height: 620px;
+  }
+
+  .modules__device {
+    width: 295px;
+  }
+
+  .modules__hub[data-device='tablet'] .modules__device {
+    width: min(680px, 100%);
+  }
+}
+
+@media (min-width: 1440px) {
+  .modules__device {
+    width: 312px;
+  }
+
+  .modules__hub[data-device='tablet'] .modules__device {
+    width: min(760px, 100%);
+  }
+}
